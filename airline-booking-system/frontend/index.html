@@ -1,0 +1,553 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyWings - Flight Booking System</title>
+    <!-- Firebase SDK for Authentication Only -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    
+    <!-- Supabase Client Library for Database -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Application Scripts -->
+    <script src="js/firebase-config.js"></script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/booking-wizard.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --primary:#6366f1; --primary-dark:#4f46e5; --secondary:#8b5cf6; --accent:#ec4899; --bg-light:#f8fafc; --bg-white:#ffffff; --text-primary:#1e293b; --text-secondary:#64748b; --border:#e2e8f0; --success:#10b981; --warning:#f59e0b; --error:#ef4444; --shadow:0 4px 6px -1px rgb(0 0 0 / 0.1); --shadow-lg:0 10px 15px -3px rgb(0 0 0 / 0.1); }
+        body { font-family:'Segoe UI', system-ui, -apple-system, sans-serif; background:var(--bg-light); color:var(--text-primary); min-height:100vh; transition:all .3s ease; }
+        body.dark-mode { --bg-light:#0f172a; --bg-white:#1e293b; --text-primary:#f1f5f9; --text-secondary:#94a3b8; --border:#334155; }
+        .container { max-width:1200px; margin:0 auto; padding:0 20px; }
+        .navbar { background:var(--bg-white); box-shadow:var(--shadow); position:sticky; top:0; z-index:100; transition:all .3s ease; }
+        .nav-content { display:flex; justify-content:space-between; align-items:center; padding:1rem 0; }
+        .logo { display:flex; align-items:center; gap:.5rem; font-size:1.5rem; font-weight:bold; background:linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; cursor:pointer; }
+        .logo svg { width:32px; height:32px; fill:var(--primary); }
+        .nav-buttons { display:flex; gap:1rem; align-items:center; }
+        .btn { padding:.5rem 1.5rem; border:none; border-radius:.5rem; font-size:1rem; cursor:pointer; transition:all .3s ease; font-weight:500; display:inline-flex; align-items:center; gap:.5rem; }
+        .btn-primary { background:linear-gradient(135deg, var(--primary), var(--secondary)); color:#fff; }
+        .btn-primary:hover { transform:translateY(-2px); box-shadow:var(--shadow-lg); }
+        .btn-secondary { background:transparent; color:var(--text-primary); border:2px solid var(--border); }
+        .btn-secondary:hover { background:var(--bg-light); }
+        .btn-google { background:#fff; color:#333; border:2px solid var(--border); display:flex; align-items:center; gap:.75rem; width:100%; justify-content:center; }
+        .btn-google:hover { background:var(--bg-light); }
+        .page { display:none; animation:fadeIn .5s ease; }
+        .page.active { display:block; }
+        @keyframes fadeIn { from { opacity:0; transform:translateY(20px);} to { opacity:1; transform:translateY(0);} }
+        .auth-container { display:flex; justify-content:center; align-items:center; min-height:calc(100vh - 80px); padding:2rem 0; }
+        .auth-card { background:var(--bg-white); padding:2.5rem; border-radius:1rem; box-shadow:var(--shadow-lg); width:100%; max-width:400px; animation:slideUp .5s ease; }
+        @keyframes slideUp { from { opacity:0; transform:translateY(30px);} to { opacity:1; transform:translateY(0);} }
+        .auth-header { text-align:center; margin-bottom:2rem; }
+        .auth-header h2 { font-size:2rem; margin-bottom:.5rem; background:linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+        .form-group { margin-bottom:1.5rem; }
+        .form-group label { display:block; margin-bottom:.5rem; color:var(--text-secondary); font-weight:500; }
+        .form-group input, .form-group select { width:100%; padding:.75rem; border:2px solid var(--border); border-radius:.5rem; font-size:1rem; transition:all .3s ease; background:var(--bg-white); color:var(--text-primary); }
+        .form-group input:focus, .form-group select:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(99,102,241,.1); }
+        .divider { text-align:center; margin:1.5rem 0; position:relative; }
+        .divider::before { content:''; position:absolute; top:50%; left:0; right:0; height:1px; background:var(--border); }
+        .divider span { background:var(--bg-white); padding:0 1rem; position:relative; color:var(--text-secondary); }
+        .hero-section { background:linear-gradient(135deg, var(--primary), var(--secondary)); color:#fff; padding:3rem 0; border-radius:1rem; margin:2rem 0; }
+        .hero-content { text-align:center; }
+        .hero-content h1 { font-size:2.5rem; margin-bottom:1rem; }
+        .search-card { background:var(--bg-white); padding:2rem; border-radius:1rem; box-shadow:var(--shadow-lg); margin:2rem 0; }
+        .search-form { display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem; margin-bottom:1.5rem; }
+        .bookings-section { margin:2rem 0; }
+        .bookings-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:1.5rem; margin-top:1.5rem; }
+        .booking-card { background:var(--bg-white); border-radius:.75rem; padding:1.5rem; box-shadow:var(--shadow); transition:all .3s ease; border-left:4px solid var(--primary); }
+        .booking-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-lg); }
+        .booking-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; }
+        .flight-route { display:flex; align-items:center; gap:1rem; margin:1rem 0; }
+        .flight-route .city { font-size:1.25rem; font-weight:bold; }
+        .flight-route .arrow { color:var(--text-secondary); }
+        .booking-details { display:grid; grid-template-columns:repeat(2, 1fr); gap:.5rem; margin-top:1rem; padding-top:1rem; border-top:1px solid var(--border); }
+        .detail-item { display:flex; flex-direction:column; }
+        .detail-label { font-size:.875rem; color:var(--text-secondary); }
+        .detail-value { font-weight:600; color:var(--text-primary); }
+        .flight-results { margin-top:2rem; }
+        .flight-card { background:var(--bg-white); border-radius:.75rem; padding:1.5rem; margin-bottom:1rem; box-shadow:var(--shadow); transition:all .3s ease; cursor:pointer; }
+        .flight-card:hover { transform:translateX(5px); box-shadow:var(--shadow-lg); }
+        .flight-info { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+        .flight-time { display:flex; align-items:center; gap:2rem; }
+        .time-block { text-align:center; }
+        .time { font-size:1.5rem; font-weight:bold; color:var(--text-primary); }
+        .airport { color:var(--text-secondary); font-size:.875rem; }
+        .duration { text-align:center; color:var(--text-secondary); }
+        .price-block { text-align:right; }
+        .price { font-size:1.75rem; font-weight:bold; color:var(--success); }
+        .modal { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,.5); z-index:1000; animation:fadeIn .3s ease; }
+        .modal.active { display:flex; justify-content:center; align-items:center; }
+        .modal-content { background:var(--bg-white); padding:2rem; border-radius:1rem; width:90%; max-width:500px; animation:slideUp .3s ease; }
+        .modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; }
+        .close-btn { background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--text-secondary); }
+        .settings-item { display:flex; justify-content:space-between; align-items:center; padding:1rem 0; border-bottom:1px solid var(--border); }
+        .toggle { position:relative; width:60px; height:30px; background:var(--border); border-radius:15px; cursor:pointer; transition:all .3s ease; }
+        .toggle.active { background:var(--primary); }
+        .toggle-slider { position:absolute; top:3px; left:3px; width:24px; height:24px; background:#fff; border-radius:50%; transition:all .3s ease; }
+        .toggle.active .toggle-slider { transform:translateX(30px); }
+        .payment-steps { display:flex; justify-content:space-between; margin-bottom:2rem; }
+        .step { flex:1; text-align:center; position:relative; }
+        .step::after { content:''; position:absolute; top:20px; left:50%; width:100%; height:2px; background:var(--border); z-index:-1; }
+        .step:last-child::after { display:none; }
+        .step-circle { width:40px; height:40px; background:var(--bg-light); border:2px solid var(--border); border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:bold; margin-bottom:.5rem; }
+        .step.active .step-circle { background:var(--primary); color:#fff; border-color:var(--primary); }
+        .step-label { font-size:.875rem; color:var(--text-secondary); }
+        .payment-form { display:grid; gap:1rem; }
+        .card-input-group { display:grid; grid-template-columns:2fr 1fr 1fr; gap:1rem; }
+        .success-animation { text-align:center; padding:2rem; }
+        .checkmark { width:80px; height:80px; margin:0 auto 1rem; background:var(--success); border-radius:50%; display:flex; align-items:center; justify-content:center; animation:scaleIn .5s ease; }
+        @keyframes scaleIn { from { transform:scale(0);} to { transform:scale(1);} }
+        .checkmark svg { width:40px; height:40px; fill:#fff; }
+        .spinner { width:40px; height:40px; border:4px solid var(--border); border-top-color:var(--primary); border-radius:50%; animation:spin 1s linear infinite; margin:2rem auto; }
+        @keyframes spin { to { transform:rotate(360deg);} }
+        @media (max-width:768px) { .search-form{ grid-template-columns:1fr;} .flight-info{ flex-direction:column;} .card-input-group{ grid-template-columns:1fr;} .hero-content h1{ font-size:1.75rem;} }
+        .toast { position:fixed; bottom:2rem; right:2rem; background:var(--bg-white); padding:1rem 1.5rem; border-radius:.5rem; box-shadow:var(--shadow-lg); display:flex; align-items:center; gap:1rem; transform:translateX(400px); transition:transform .3s ease; z-index:2000; }
+        .toast.show { transform:translateX(0); }
+        .toast.success { border-left:4px solid var(--success); }
+        .toast.error { border-left:4px solid var(--error); }
+        .empty-state { text-align:center; padding:3rem; color:var(--text-secondary); }
+        .empty-state svg { width:100px; height:100px; margin-bottom:1rem; fill:var(--text-secondary); opacity:.3; }
+        .wizard-step-content { padding: 1rem 0; min-height: 300px; }
+        .wizard-navigation { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+        .passenger-form-card { background: var(--bg-light); padding: 1.5rem; border-radius: .5rem; margin-bottom: 1rem; border: 1px solid var(--border); transition: all 0.3s ease; }
+        .passenger-form-card:hover { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(99,102,241,0.1); }
+        .wizard-step.completed .step-circle { background: var(--success); color: #fff; border-color: var(--success); }
+        .wizard-step.completed .step-label { color: var(--success); }
+        @keyframes scaleIn { from { transform: scale(0); } to { transform: scale(1); } }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { transform: scale(1.01); }
+        .modal-content { max-height: 90vh; overflow-y: auto; }
+        #bookingWizardModal .modal-content { max-width: 900px; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo" onclick="showPage('home')">
+                    <svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                    SkyWings</div>
+                <div class="nav-buttons">
+                    <button class="btn btn-secondary" onclick="showSettings()" id="settingsBtn" style="display:none;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 15.5A3.5 3.5 0 0 1 8.5 12A3.5 3.5 0 0 1 12 8.5a3.5 3.5 0 0 1 3.5 3.5a3.5 3.5 0 0 1-3.5 3.5m7.43-2.53c.04-.32.07-.64.07-.97c0-.33-.03-.66-.07-1l2.11-1.63c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.06-.73-1.69-.98l-.37-2.65A.506.506 0 0 0 14 2h-4c-.25 0 -.46.18-.5.42l-.37 2.65c-.63.25-1.17.59-1.69.98l-2.49-1c-.22-.08-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64L4.57 11c-.04.34-.07.67-.07 1c0 .33.03.65.07.97l-2.11 1.66c-.19.15-.25.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1.01c.52.4 1.06.74 1.69.99l.37 2.65c.04.24.25.42.5.42h4c.25 0 .46-.18.5-.42l.37-2.65c.63-.26 1.17-.59 1.69-.99l2.49 1.01c.22.08.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.66Z"/></svg>
+                    </button>
+                    <button class="btn btn-primary" onclick="logout()" id="logoutBtn" style="display:none;">Logout</button>
+                    <button class="btn btn-secondary" onclick="showPage('login')" id="loginBtn">Login</button>
+                    <button class="btn btn-primary" onclick="showPage('signup')" id="signupBtn">Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="loginPage" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2>Welcome Back</h2>
+                    <p style="color:var(--text-secondary);">Login with Google to continue</p>
+                </div>
+                <button class="btn btn-google" onclick="googleSignIn()">
+                    <svg width="20" height="20" viewBox="0 0 24 24">
+                        <path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    Continue with Google
+                </button>
+                <p style="text-align:center; margin-top:1.5rem; color:var(--text-secondary);">Don't have an account? Use Google to sign up.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="signupPage" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <h2>Create Account</h2>
+                    <p style="color:var(--text-secondary);">Sign up with Google to start</p>
+                </div>
+                <button class="btn btn-google" onclick="googleSignIn()">
+                    <svg width="20" height="20" viewBox="0 0 24 24">
+                        <path fill="#4285f4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                        <path fill="#34a853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                        <path fill="#fbbc05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                        <path fill="#ea4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                    </svg>
+                    Continue with Google
+                </button>
+                <p style="text-align:center; margin-top:1.5rem; color:var(--text-secondary);">Already have an account? Use Google to login.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="homePage" class="page">
+        <div class="container">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1>Welcome to SkyWings</h1>
+                    <p>Find and book your perfect flight</p>
+                </div>
+            </div>
+            <div class="search-card">
+                <h2>Search Flights</h2>
+                <form class="search-form" onsubmit="searchFlights(event)">
+                    <div class="form-group">
+                        <label>From</label>
+                        <select id="fromCity" required>
+                            <option value="">Select City</option>
+                            <option value="DEL">New Delhi (DEL)</option>
+                            <option value="BOM">Mumbai (BOM)</option>
+                            <option value="BLR">Bangalore (BLR)</option>
+                            <option value="MAA">Chennai (MAA)</option>
+                            <option value="CCU">Kolkata (CCU)</option>
+                            <option value="HYD">Hyderabad (HYD)</option>
+                            <option value="PNQ">Pune (PNQ)</option>
+                            <option value="GOI">Goa (GOI)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>To</label>
+                        <select id="toCity" required>
+                            <option value="">Select City</option>
+                            <option value="DEL">New Delhi (DEL)</option>
+                            <option value="BOM">Mumbai (BOM)</option>
+                            <option value="BLR">Bangalore (BLR)</option>
+                            <option value="MAA">Chennai (MAA)</option>
+                            <option value="CCU">Kolkata (CCU)</option>
+                            <option value="HYD">Hyderabad (HYD)</option>
+                            <option value="PNQ">Pune (PNQ)</option>
+                            <option value="GOI">Goa (GOI)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Departure Date</label>
+                        <input type="date" id="departureDate" required min="">
+                    </div>
+                    <div class="form-group">
+                        <label>Passengers</label>
+                        <input type="number" id="passengers" min="1" max="9" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>&nbsp;</label>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Search Flights</button>
+                    </div>
+                </form>
+                <div id="flightResults" class="flight-results"></div>
+            </div>
+            <div class="bookings-section">
+                <h2>Your Bookings</h2>
+                <div id="bookingsList" class="bookings-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h2>Settings</h2><button class="close-btn" onclick="closeSettings()">&times;</button></div>
+            <div class="settings-item">
+                <div><h3>Dark Mode</h3><p style="color:var(--text-secondary); font-size:.875rem;">Switch to dark theme</p></div>
+                <div class="toggle" id="darkModeToggle" onclick="toggleDarkMode()"><div class="toggle-slider"></div></div>
+            </div>
+            <div class="settings-item"><div><h3>Account</h3><p style="color:var(--text-secondary); font-size:.875rem;" id="userEmail">Not logged in</p></div></div>
+            <div style="margin-top:2rem;"><button class="btn btn-primary" style="width:100%; background:var(--error);" onclick="logout()">Logout</button></div>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header"><h2>Complete Payment</h2><button class="close-btn" onclick="closePayment()">&times;</button></div>
+            <div class="payment-steps">
+                <div class="step active"><div class="step-circle">1</div><div class="step-label">Flight Details</div></div>
+                <div class="step" id="step2"><div class="step-circle">2</div><div class="step-label">Payment</div></div>
+                <div class="step" id="step3"><div class="step-circle">3</div><div class="step-label">Confirmation</div></div>
+            </div>
+            <div id="paymentStep1"><div id="selectedFlightDetails"></div><button class="btn btn-primary" style="width:100%; margin-top:1rem;" onclick="proceedToPayment()">Proceed to Payment</button></div>
+            <div id="paymentStep2" style="display:none;">
+                <form class="payment-form" onsubmit="processPayment(event)">
+                    <div class="form-group"><label>Card Holder Name</label><input type="text" placeholder="John Doe" required></div>
+                    <div class="card-input-group">
+                        <div class="form-group"><label>Card Number</label><input type="text" placeholder="1234 5678 9012 3456" maxlength="19" required></div>
+                        <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM/YY" maxlength="5" required></div>
+                        <div class="form-group"><label>CVV</label><input type="text" placeholder="123" maxlength="3" required></div>
+                    </div>
+                    <div style="padding:1rem; background:var(--warning); color:#fff; border-radius:.5rem; margin:1rem 0;"><strong>Demo Mode:</strong> This is a simulated payment. No real transaction will occur.</div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Pay Now</button>
+                </form>
+            </div>
+            <div id="paymentStep3" style="display:none;">
+                <div class="success-animation">
+                    <div class="checkmark"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></div>
+                    <h2>Payment Successful!</h2>
+                    <p style="color:var(--text-secondary);">Your flight has been booked successfully.</p>
+                    <p style="margin:1rem 0; font-size:1.25rem;">Booking ID: <strong id="bookingId"></strong></p>
+                    <button class="btn btn-primary" onclick="closePaymentAndRefresh()">View My Bookings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Wizard Modal -->
+    <div id="bookingWizardModal" class="modal">
+        <div class="modal-content" style="max-width: 900px; max-height: 90vh; overflow-y: auto;">
+            <div class="modal-header" style="position: sticky; top: 0; background: var(--bg-white); z-index: 10; padding: 1.5rem; margin: -2rem -2rem 1rem;">
+                <h2>Complete Your Booking</h2>
+                <button class="close-btn" onclick="bookingWizard.closeWizard()">&times;</button>
+            </div>
+            <!-- Wizard Steps Progress -->
+            <div class="payment-steps" style="position: sticky; top: 80px; background: var(--bg-white); z-index: 9; padding: 1rem 0; margin: 0 -2rem 1rem; border-bottom: 1px solid var(--border);">
+                <div class="step wizard-step active">
+                    <div class="step-circle">1</div>
+                    <div class="step-label">Flight Details</div>
+                </div>
+                <div class="step wizard-step">
+                    <div class="step-circle">2</div>
+                    <div class="step-label">Passenger Info</div>
+                </div>
+                <div class="step wizard-step">
+                    <div class="step-circle">3</div>
+                    <div class="step-label">Contact</div>
+                </div>
+                <div class="step wizard-step">
+                    <div class="step-circle">4</div>
+                    <div class="step-label">Review</div>
+                </div>
+                <div class="step wizard-step">
+                    <div class="step-circle">5</div>
+                    <div class="step-label">Payment</div>
+                </div>
+            </div>
+            <!-- Wizard Content -->
+            <div id="wizardContent" style="padding: 0 2rem 2rem;"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"><span id="toastMessage"></span></div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let bookings = [];
+        let selectedFlight = null;
+        
+        // Make currentUser globally accessible
+        window.currentUser = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            const departureDateInput = document.getElementById('departureDate');
+            if (departureDateInput) { departureDateInput.min = today; departureDateInput.value = today; }
+            if (!window.firebase || !window.auth) {
+                console.error('Firebase not initialized. Ensure js/firebase-config.js is loaded after Firebase SDK.');
+            }
+        });
+
+        if (window.auth) {
+            window.auth.onAuthStateChanged(async (user) => {
+                currentUser = user;
+                window.currentUser = user; // Make globally accessible
+                updateUI();
+                if (user) { 
+                    try {
+                        // Sync user to Supabase
+                        await syncUserToSupabase(user);
+                        // Load bookings from Supabase
+                        await loadUserBookings(); 
+                        showPage('home');
+                    } catch (error) {
+                        console.error('[ERROR] Error during user initialization:', error);
+                        showToast('Error loading user data', 'error');
+                    }
+                } else { 
+                    showPage('login'); 
+                }
+            });
+        } else {
+            console.error('[ERROR] Firebase Auth not available');
+            showPage('login');
+        }
+
+        function updateUI() {
+            const loginBtn = document.getElementById('loginBtn');
+            const signupBtn = document.getElementById('signupBtn');
+            const logoutBtn = document.getElementById('logoutBtn');
+            const settingsBtn = document.getElementById('settingsBtn');
+            const userEmail = document.getElementById('userEmail');
+            if (currentUser) {
+                loginBtn.style.display = 'none'; signupBtn.style.display = 'none'; logoutBtn.style.display = 'block'; settingsBtn.style.display = 'block';
+                if (userEmail) userEmail.textContent = currentUser.email;
+            } else {
+                loginBtn.style.display = 'block'; signupBtn.style.display = 'block'; logoutBtn.style.display = 'none'; settingsBtn.style.display = 'none';
+            }
+        }
+
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageName + 'Page');
+            if (target) target.classList.add('active');
+        }
+
+        async function googleSignIn() {
+            try {
+                if (!window.firebase || !window.auth) throw new Error('Firebase not initialized');
+                const provider = new firebase.auth.GoogleAuthProvider();
+                await window.auth.signInWithPopup(provider);
+                showToast('Login successful!', 'success');
+            } catch (e) { showToast(e.message, 'error'); }
+        }
+
+        async function logout() { try { if (!window.auth) return; await window.auth.signOut(); showToast('Logged out successfully', 'success'); closeSettings(); } catch (e) { showToast(e.message, 'error'); } }
+
+        function generateMockFlights(from, to, date, passengers) {
+            const airlines = ['Air India', 'IndiGo', 'SpiceJet', 'Vistara', 'GoAir'];
+            const flights = [];
+            for (let i = 0; i < 5; i++) {
+                const departHour = 6 + Math.floor(Math.random() * 14);
+                const durationHours = 1 + Math.random() * 3;
+                const arriveHour = departHour + Math.floor(durationHours);
+                flights.push({
+                    id: `FL${Date.now()}${i}`,
+                    airline: airlines[i % airlines.length],
+                    from,
+                    to,
+                    date,
+                    departTime: `${String(departHour).padStart(2,'0')}:${String(Math.floor(Math.random()*60)).padStart(2,'0')}`,
+                    arriveTime: `${String(arriveHour).padStart(2,'0')}:${String(Math.floor(Math.random()*60)).padStart(2,'0')}`,
+                    duration: `${Math.floor(durationHours)}h ${Math.floor((durationHours % 1) * 60)}m`,
+                    price: 3000 + Math.floor(Math.random() * 7000),
+                    passengers: passengers
+                });
+            }
+            return flights;
+        }
+
+        function searchFlights(event) {
+            event.preventDefault();
+            const from = document.getElementById('fromCity').value;
+            const to = document.getElementById('toCity').value;
+            const date = document.getElementById('departureDate').value;
+            const passengers = parseInt(document.getElementById('passengers').value, 10) || 1;
+            if (from === to) { showToast('Please select different cities', 'error'); return; }
+            const flights = generateMockFlights(from, to, date, passengers);
+            displayFlightResults(flights);
+        }
+
+        function displayFlightResults(flights) {
+            const resultsDiv = document.getElementById('flightResults');
+            resultsDiv.innerHTML = '<h3 style="margin-top: 2rem;">Available Flights</h3>';
+            flights.forEach(flight => {
+                const flightCard = document.createElement('div');
+                flightCard.className = 'flight-card';
+                flightCard.onclick = () => selectFlight(flight);
+                flightCard.innerHTML = `
+                    <div class=\"flight-info\">\n\
+                        <div class=\"flight-time\">\n\
+                            <div class=\"time-block\"><div class=\"time\">${flight.departTime || '-'}<\/div><div class=\"airport\">${flight.from}<\/div><\/div>\n\
+                            <div class=\"duration\"><div>â†’<\/div><div style=\\\"font-size:.875rem;\\\">${flight.duration || ''}<\/div><\/div>\n\
+                            <div class=\"time-block\"><div class=\"time\">${flight.arriveTime || '-'}<\/div><div class=\"airport\">${flight.to}<\/div><\/div>\n\
+                        <\/div>\n\
+                        <div><div style=\"color:var(--text-secondary); font-size:.875rem;\">${flight.airline || ''}<\/div><div style=\"font-size:.875rem;\">Flight ${flight.id}<\/div></div>\n\
+                        <div class=\"price-block\"><div class=\"price\">â‚¹${Number(flight.price).toLocaleString()}<\/div><div style=\"font-size:.875rem; color:var(--text-secondary);\">per person<\/div><\/div>\n\
+                    <\/div>`;
+                resultsDiv.appendChild(flightCard);
+            });
+        }
+
+        function selectFlight(flight) { 
+            if (!currentUser && !window.currentUser) { 
+                showToast('Please login to book flights', 'error'); 
+                showPage('login');
+                return; 
+            }
+            
+            if (!window.supabaseClient) {
+                showToast('Database connection not ready. Please wait and try again.', 'error');
+                return;
+            }
+            
+            selectedFlight = flight; 
+            // Open booking wizard instead of old payment modal
+            const modal = document.getElementById('bookingWizardModal');
+            modal.classList.add('active');
+            
+            try {
+                bookingWizard.init(flight);
+            } catch (error) {
+                console.error('[ERROR] Failed to initialize wizard:', error);
+                showToast('Failed to open booking form. Please try again.', 'error');
+                modal.classList.remove('active');
+            }
+        }
+
+        function showPaymentModal(flight) {
+            const modal = document.getElementById('paymentModal');
+            const detailsDiv = document.getElementById('selectedFlightDetails');
+            detailsDiv.innerHTML = `
+                <div style="background: var(--bg-light); padding: 1.5rem; border-radius: .5rem;">
+                    <h3>${flight.from} â†’ ${flight.to}</h3>
+                    <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:1rem; margin-top:1rem;">
+                        <div><div class="detail-label">Date</div><div class="detail-value">${new Date(flight.date).toLocaleDateString()}</div></div>
+                        <div><div class="detail-label">Time</div><div class="detail-value">${(flight.departTime||'-')} - ${(flight.arriveTime||'-')}</div></div>
+                        <div><div class="detail-label">Airline</div><div class="detail-value">${flight.airline||''}</div></div>
+                        <div><div class="detail-label">Passengers</div><div class="detail-value">${flight.passengers}</div></div>
+                        <div><div class="detail-label">Total Amount</div><div class="detail-value" style="color:var(--success); font-size:1.25rem;">â‚¹${(Number(flight.price) * flight.passengers).toLocaleString()}</div></div>
+                    </div>
+                </div>`;
+            modal.classList.add('active');
+        }
+
+        function proceedToPayment() { document.getElementById('paymentStep1').style.display='none'; document.getElementById('paymentStep2').style.display='block'; document.getElementById('step2').classList.add('active'); }
+
+        function processPayment(event) {
+            event.preventDefault();
+            document.getElementById('paymentStep2').innerHTML = '<div class="spinner"></div><p style="text-align:center;">Processing payment...</p>';
+            setTimeout(() => {
+                const bookingId = 'BK' + Date.now();
+                document.getElementById('bookingId').textContent = bookingId;
+                const booking = { ...selectedFlight, bookingId, bookingDate: new Date().toISOString() };
+                saveBooking(booking);
+                document.getElementById('paymentStep2').style.display = 'none';
+                document.getElementById('paymentStep3').style.display = 'block';
+                document.getElementById('step3').classList.add('active');
+            }, 1200);
+        }
+
+        // Booking functions now in supabase-config.js
+        // saveBookingToSupabase() and loadUserBookings() are global functions
+
+        function closePayment() {
+            const modal = document.getElementById('paymentModal');
+            modal.classList.remove('active');
+            document.getElementById('paymentStep1').style.display='block';
+            document.getElementById('paymentStep2').style.display='none';
+            document.getElementById('paymentStep3').style.display='none';
+            document.getElementById('step2').classList.remove('active');
+            document.getElementById('step3').classList.remove('active');
+        }
+
+        function closePaymentAndRefresh() { closePayment(); loadUserBookings(); document.getElementById('flightResults').innerHTML=''; }
+        function showSettings() { document.getElementById('settingsModal').classList.add('active'); }
+        function closeSettings() { document.getElementById('settingsModal').classList.remove('active'); }
+        function toggleDarkMode() { const body=document.body; const toggle=document.getElementById('darkModeToggle'); body.classList.toggle('dark-mode'); toggle.classList.toggle('active'); localStorage.setItem('darkMode', body.classList.contains('dark-mode')); }
+        window.addEventListener('DOMContentLoaded', () => { const darkMode = localStorage.getItem('darkMode') === 'true'; if (darkMode) { document.body.classList.add('dark-mode'); const toggle=document.getElementById('darkModeToggle'); if (toggle) toggle.classList.add('active'); } });
+        function showToast(message, type='success') { 
+            const toast = document.getElementById('toast'); 
+            const msg = document.getElementById('toastMessage'); 
+            if (!toast || !msg) {
+                console.warn('Toast elements not found');
+                return;
+            }
+            toast.className = `toast ${type}`; 
+            msg.textContent = message; 
+            toast.classList.add('show'); 
+            setTimeout(() => toast.classList.remove('show'), 3000); 
+        }
+        
+        // Make showToast globally accessible
+        window.showToast = showToast;
+
+        showPage('login');
+    </script>
+</body>
+</html>
+

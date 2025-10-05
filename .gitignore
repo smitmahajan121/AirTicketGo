@@ -1,0 +1,130 @@
+# AirTicketGo - Git Ignore File
+
+# ===================================
+# Sensitive & Credentials
+# ===================================
+*.env
+.env
+.env.*
+!.env.example
+!.env.*.template
+*.key
+*.pem
+*.p12
+*.jks
+*credentials*
+*secrets*
+supabase PAT.txt
+firebase-adminsdk-*.json
+
+# ===================================
+# Personal & Temporary Data
+# ===================================
+data.txt
+datamain.txt
+*.log
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# ===================================
+# Documentation Drafts (Archive)
+# ===================================
+# Keep these out of main repo - they're debugging/migration docs
+COMPLETED_SUMMARY.md
+FIREBASE_AUTH_FIX.md
+FIXES_VERIFICATION.md
+IMPLEMENTATION_DETAILS.md
+IMPLEMENTATION_GUIDE.md
+MIGRATION_SESSION_SUMMARY.md
+MIGRATION_SUMMARY.md
+MISSING_DATA_ANALYSIS.md
+PROJECT_ANALYSIS.md
+QUICK_SETUP_CHECKLIST.md
+QUICK_START_TESTING.md
+START_HERE.md
+TESTING_GUIDE.md
+
+# ===================================
+# Build & Dependencies
+# ===================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+dist/
+build/
+target/
+*.class
+*.jar
+*.war
+
+# ===================================
+# IDE & Editor
+# ===================================
+.vscode/
+.idea/
+*.iml
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# ===================================
+# OS Files
+# ===================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ===================================
+# Maven
+# ===================================
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+backend/.mvn/wrapper/maven-wrapper.properties
+
+# ===================================
+# Backend Specific
+# ===================================
+backend/src/main/resources/application.properties
+backend/src/main/resources/serviceAccountKey.json
+backend/src/main/resources/firebase-service-account.json
+
+# ===================================
+# Frontend Specific
+# ===================================
+frontend/js/firebase-config.js
+frontend/js/supabase-config.js
+
+# ===================================
+# Test & Coverage
+# ===================================
+coverage/
+*.cover
+.coverage
+.pytest_cache/
+test-results/
+
+# ===================================
+# Deployment
+# ===================================
+.vercel
+.netlify
+.firebase/
+
+# ===================================
+# Misc
+# ===================================
+*.zip
+*.tar.gz
+*.rar

@@ -1,0 +1,972 @@
+{
+  "airports": [
+    {
+      "code": "DEL",
+      "name": "Indira Gandhi International",
+      "city": "New Delhi",
+      "state": "Delhi"
+    },
+    {
+      "code": "BOM",
+      "name": "Chhatrapati Shivaji Maharaj International",
+      "city": "Mumbai",
+      "state": "Maharashtra"
+    },
+    {
+      "code": "BLR",
+      "name": "Kempegowda International",
+      "city": "Bengaluru",
+      "state": "Karnataka"
+    },
+    {
+      "code": "MAA",
+      "name": "Chennai International",
+      "city": "Chennai",
+      "state": "Tamil Nadu"
+    },
+    {
+      "code": "CCU",
+      "name": "Netaji Subhas Chandra Bose International",
+      "city": "Kolkata",
+      "state": "West Bengal"
+    },
+    {
+      "code": "HYD",
+      "name": "Rajiv Gandhi International",
+      "city": "Hyderabad",
+      "state": "Telangana"
+    },
+    {
+      "code": "PNQ",
+      "name": "Pune International",
+      "city": "Pune",
+      "state": "Maharashtra"
+    },
+    {
+      "code": "AMD",
+      "name": "Sardar Vallabhbhai Patel International",
+      "city": "Ahmedabad",
+      "state": "Gujarat"
+    },
+    {
+      "code": "GOI",
+      "name": "Goa International",
+      "city": "Goa",
+      "state": "Goa"
+    },
+    {
+      "code": "COK",
+      "name": "Cochin International",
+      "city": "Kochi",
+      "state": "Kerala"
+    }
+  ],
+  "airlines": [
+    {
+      "code": "AI",
+      "name": "Air India",
+      "logo": "assets/images/airlines/air-india.png"
+    },
+    {
+      "code": "6E",
+      "name": "IndiGo",
+      "logo": "assets/images/airlines/indigo.png"
+    },
+    {
+      "code": "SG",
+      "name": "SpiceJet",
+      "logo": "assets/images/airlines/spicejet.png"
+    },
+    {
+      "code": "UK",
+      "name": "Vistara",
+      "logo": "assets/images/airlines/vistara.png"
+    },
+    {
+      "code": "G8",
+      "name": "Go First",
+      "logo": "assets/images/airlines/gofirst.png"
+    },
+    {
+      "code": "QP",
+      "name": "Akasa Air",
+      "logo": "assets/images/airlines/akasa.png"
+    }
+  ],
+  "flights": [
+    {
+      "id": "AI101",
+      "airline": "AI",
+      "origin": "DEL",
+      "destination": "BOM",
+      "departureTime": "06:00",
+      "arrivalTime": "08:15",
+      "classes": {
+        "economy": {
+          "price": 4800,
+          "availableSeats": 120
+        },
+        "business": {
+          "price": 12500,
+          "availableSeats": 20
+        }
+      }
+    },
+    {
+      "id": "AI102",
+      "airline": "AI",
+      "origin": "BOM",
+      "destination": "DEL",
+      "departureTime": "09:00",
+      "arrivalTime": "11:15",
+      "classes": {
+        "economy": {
+          "price": 4900,
+          "availableSeats": 115
+        },
+        "business": {
+          "price": 12600,
+          "availableSeats": 18
+        }
+      }
+    },
+    {
+      "id": "AI103",
+      "airline": "AI",
+      "origin": "DEL",
+      "destination": "BLR",
+      "departureTime": "14:00",
+      "arrivalTime": "16:30",
+      "classes": {
+        "economy": {
+          "price": 5200,
+          "availableSeats": 100
+        },
+        "business": {
+          "price": 13000,
+          "availableSeats": 22
+        }
+      }
+    },
+    {
+      "id": "AI104",
+      "airline": "AI",
+      "origin": "BLR",
+      "destination": "DEL",
+      "departureTime": "18:30",
+      "arrivalTime": "21:00",
+      "classes": {
+        "economy": {
+          "price": 5100,
+          "availableSeats": 110
+        },
+        "business": {
+          "price": 12900,
+          "availableSeats": 19
+        }
+      }
+    },
+    {
+      "id": "AI105",
+      "airline": "AI",
+      "origin": "DEL",
+      "destination": "CCU",
+      "departureTime": "07:15",
+      "arrivalTime": "09:30",
+      "classes": {
+        "economy": {
+          "price": 5000,
+          "availableSeats": 95
+        },
+        "business": {
+          "price": 12400,
+          "availableSeats": 16
+        }
+      }
+    },
+    {
+      "id": "AI106",
+      "airline": "AI",
+      "origin": "CCU",
+      "destination": "DEL",
+      "departureTime": "12:30",
+      "arrivalTime": "14:45",
+      "classes": {
+        "economy": {
+          "price": 5050,
+          "availableSeats": 98
+        },
+        "business": {
+          "price": 12550,
+          "availableSeats": 17
+        }
+      }
+    },
+    {
+      "id": "AI107",
+      "airline": "AI",
+      "origin": "HYD",
+      "destination": "BOM",
+      "departureTime": "16:00",
+      "arrivalTime": "18:00",
+      "classes": {
+        "economy": {
+          "price": 4600,
+          "availableSeats": 110
+        },
+        "business": {
+          "price": 11900,
+          "availableSeats": 15
+        }
+      }
+    },
+    {
+      "id": "AI108",
+      "airline": "AI",
+      "origin": "BOM",
+      "destination": "HYD",
+      "departureTime": "20:00",
+      "arrivalTime": "22:00",
+      "classes": {
+        "economy": {
+          "price": 4650,
+          "availableSeats": 108
+        },
+        "business": {
+          "price": 12000,
+          "availableSeats": 16
+        }
+      }
+    },
+    {
+      "id": "6E201",
+      "airline": "6E",
+      "origin": "DEL",
+      "destination": "MAA",
+      "departureTime": "08:00",
+      "arrivalTime": "10:15",
+      "classes": {
+        "economy": {
+          "price": 4200,
+          "availableSeats": 150
+        },
+        "business": {
+          "price": 11200,
+          "availableSeats": 15
+        }
+      }
+    },
+    {
+      "id": "6E202",
+      "airline": "6E",
+      "origin": "MAA",
+      "destination": "DEL",
+      "departureTime": "11:00",
+      "arrivalTime": "13:15",
+      "classes": {
+        "economy": {
+          "price": 4300,
+          "availableSeats": 145
+        },
+        "business": {
+          "price": 11350,
+          "availableSeats": 14
+        }
+      }
+    },
+    {
+      "id": "6E203",
+      "airline": "6E",
+      "origin": "BOM",
+      "destination": "BLR",
+      "departureTime": "06:30",
+      "arrivalTime": "08:30",
+      "classes": {
+        "economy": {
+          "price": 4100,
+          "availableSeats": 160
+        },
+        "business": {
+          "price": 11100,
+          "availableSeats": 15
+        }
+      }
+    },
+    {
+      "id": "6E204",
+      "airline": "6E",
+      "origin": "BLR",
+      "destination": "BOM",
+      "departureTime": "10:00",
+      "arrivalTime": "12:00",
+      "classes": {
+        "economy": {
+          "price": 4150,
+          "availableSeats": 155
+        },
+        "business": {
+          "price": 11250,
+          "availableSeats": 16
+        }
+      }
+    },
+    {
+      "id": "6E205",
+      "airline": "6E",
+      "origin": "CCU",
+      "destination": "HYD",
+      "departureTime": "15:00",
+      "arrivalTime": "17:30",
+      "classes": {
+        "economy": {
+          "price": 4700,
+          "availableSeats": 120
+        },
+        "business": {
+          "price": 11800,
+          "availableSeats": 18
+        }
+      }
+    },
+    {
+      "id": "6E206",
+      "airline": "6E",
+      "origin": "HYD",
+      "destination": "CCU",
+      "departureTime": "19:00",
+      "arrivalTime": "21:30",
+      "classes": {
+        "economy": {
+          "price": 4750,
+          "availableSeats": 118
+        },
+        "business": {
+          "price": 11900,
+          "availableSeats": 17
+        }
+      }
+    },
+    {
+      "id": "6E207",
+      "airline": "6E",
+      "origin": "GOI",
+      "destination": "PNQ",
+      "departureTime": "09:30",
+      "arrivalTime": "10:30",
+      "classes": {
+        "economy": {
+          "price": 2900,
+          "availableSeats": 100
+        },
+        "business": {
+          "price": 8800,
+          "availableSeats": 12
+        }
+      }
+    },
+    {
+      "id": "6E208",
+      "airline": "6E",
+      "origin": "PNQ",
+      "destination": "GOI",
+      "departureTime": "14:00",
+      "arrivalTime": "15:00",
+      "classes": {
+        "economy": {
+          "price": 2950,
+          "availableSeats": 98
+        },
+        "business": {
+          "price": 8900,
+          "availableSeats": 13
+        }
+      }
+    },
+    {
+      "id": "SG301",
+      "airline": "SG",
+      "origin": "BLR",
+      "destination": "CCU",
+      "departureTime": "07:00",
+      "arrivalTime": "09:30",
+      "classes": {
+        "economy": {
+          "price": 4500,
+          "availableSeats": 130
+        },
+        "business": {
+          "price": 11700,
+          "availableSeats": 14
+        }
+      }
+    },
+    {
+      "id": "SG302",
+      "airline": "SG",
+      "origin": "CCU",
+      "destination": "BLR",
+      "departureTime": "11:00",
+      "arrivalTime": "13:30",
+      "classes": {
+        "economy": {
+          "price": 4550,
+          "availableSeats": 128
+        },
+        "business": {
+          "price": 11850,
+          "availableSeats": 13
+        }
+      }
+    },
+    {
+      "id": "SG303",
+      "airline": "SG",
+      "origin": "BLR",
+      "destination": "MAA",
+      "departureTime": "09:00",
+      "arrivalTime": "10:30",
+      "classes": {
+        "economy": {
+          "price": 3100,
+          "availableSeats": 120
+        },
+        "business": {
+          "price": 9600,
+          "availableSeats": 10
+        }
+      }
+    },
+    {
+      "id": "SG304",
+      "airline": "SG",
+      "origin": "MAA",
+      "destination": "BLR",
+      "departureTime": "18:00",
+      "arrivalTime": "19:30",
+      "classes": {
+        "economy": {
+          "price": 3200,
+          "availableSeats": 118
+        },
+        "business": {
+          "price": 9700,
+          "availableSeats": 11
+        }
+      }
+    },
+    {
+      "id": "SG305",
+      "airline": "SG",
+      "origin": "DEL",
+      "destination": "AMD",
+      "departureTime": "13:00",
+      "arrivalTime": "15:00",
+      "classes": {
+        "economy": {
+          "price": 3800,
+          "availableSeats": 100
+        },
+        "business": {
+          "price": 9900,
+          "availableSeats": 12
+        }
+      }
+    },
+    {
+      "id": "SG306",
+      "airline": "SG",
+      "origin": "AMD",
+      "destination": "DEL",
+      "departureTime": "16:00",
+      "arrivalTime": "18:00",
+      "classes": {
+        "economy": {
+          "price": 3900,
+          "availableSeats": 98
+        },
+        "business": {
+          "price": 10000,
+          "availableSeats": 11
+        }
+      }
+    },
+    {
+      "id": "SG307",
+      "airline": "SG",
+      "origin": "BOM",
+      "destination": "COK",
+      "departureTime": "06:00",
+      "arrivalTime": "08:00",
+      "classes": {
+        "economy": {
+          "price": 3500,
+          "availableSeats": 105
+        },
+        "business": {
+          "price": 9700,
+          "availableSeats": 13
+        }
+      }
+    },
+    {
+      "id": "SG308",
+      "airline": "SG",
+      "origin": "COK",
+      "destination": "BOM",
+      "departureTime": "11:00",
+      "arrivalTime": "13:00",
+      "classes": {
+        "economy": {
+          "price": 3600,
+          "availableSeats": 103
+        },
+        "business": {
+          "price": 9800,
+          "availableSeats": 14
+        }
+      }
+    },
+    {
+      "id": "UK401",
+      "airline": "UK",
+      "origin": "DEL",
+      "destination": "HYD",
+      "departureTime": "08:00",
+      "arrivalTime": "10:10",
+      "classes": {
+        "economy": {
+          "price": 5300,
+          "availableSeats": 90
+        },
+        "business": {
+          "price": 12800,
+          "availableSeats": 20
+        }
+      }
+    },
+    {
+      "id": "UK402",
+      "airline": "UK",
+      "origin": "HYD",
+      "destination": "DEL",
+      "departureTime": "12:00",
+      "arrivalTime": "14:10",
+      "classes": {
+        "economy": {
+          "price": 5350,
+          "availableSeats": 88
+        },
+        "business": {
+          "price": 12900,
+          "availableSeats": 18
+        }
+      }
+    },
+    {
+      "id": "UK403",
+      "airline": "UK",
+      "origin": "MAA",
+      "destination": "CCU",
+      "departureTime": "09:00",
+      "arrivalTime": "11:15",
+      "classes": {
+        "economy": {
+          "price": 4400,
+          "availableSeats": 100
+        },
+        "business": {
+          "price": 10700,
+          "availableSeats": 15
+        }
+      }
+    },
+    {
+      "id": "UK404",
+      "airline": "UK",
+      "origin": "CCU",
+      "destination": "MAA",
+      "departureTime": "13:00",
+      "arrivalTime": "15:15",
+      "classes": {
+        "economy": {
+          "price": 4450,
+          "availableSeats": 98
+        },
+        "business": {
+          "price": 10800,
+          "availableSeats": 16
+        }
+      }
+    },
+    {
+      "id": "UK405",
+      "airline": "UK",
+      "origin": "BOM",
+      "destination": "GOI",
+      "departureTime": "06:30",
+      "arrivalTime": "07:45",
+      "classes": {
+        "economy": {
+          "price": 3100,
+          "availableSeats": 110
+        },
+        "business": {
+          "price": 9200,
+          "availableSeats": 12
+        }
+      }
+    },
+    {
+      "id": "UK406",
+      "airline": "UK",
+      "origin": "GOI",
+      "destination": "BOM",
+      "departureTime": "10:00",
+      "arrivalTime": "11:15",
+      "classes": {
+        "economy": {
+          "price": 3150,
+          "availableSeats": 108
+        },
+        "business": {
+          "price": 9300,
+          "availableSeats": 13
+        }
+      }
+    },
+    {
+      "id": "UK407",
+      "airline": "UK",
+      "origin": "PNQ",
+      "destination": "BLR",
+      "departureTime": "16:00",
+      "arrivalTime": "17:15",
+      "classes": {
+        "economy": {
+          "price": 3600,
+          "availableSeats": 95
+        },
+        "business": {
+          "price": 9700,
+          "availableSeats": 12
+        }
+      }
+    },
+    {
+      "id": "UK408",
+      "airline": "UK",
+      "origin": "BLR",
+      "destination": "PNQ",
+      "departureTime": "19:00",
+      "arrivalTime": "20:15",
+      "classes": {
+        "economy": {
+          "price": 3650,
+          "availableSeats": 93
+        },
+        "business": {
+          "price": 9800,
+          "availableSeats": 11
+        }
+      }
+    },
+    {
+      "id": "G8501",
+      "airline": "G8",
+      "origin": "DEL",
+      "destination": "COK",
+      "departureTime": "05:30",
+      "arrivalTime": "07:45",
+      "classes": {
+        "economy": {
+          "price": 4600,
+          "availableSeats": 100
+        },
+        "business": {
+          "price": 11800,
+          "availableSeats": 18
+        }
+      }
+    },
+    {
+      "id": "G8502",
+      "airline": "G8",
+      "origin": "COK",
+      "destination": "DEL",
+      "departureTime": "09:00",
+      "arrivalTime": "11:15",
+      "classes": {
+        "economy": {
+          "price": 4700,
+          "availableSeats": 98
+        },
+        "business": {
+          "price": 11900,
+          "availableSeats": 17
+        }
+      }
+    },
+    {
+      "id": "G8503",
+      "airline": "G8",
+      "origin": "HYD",
+      "destination": "MAA",
+      "departureTime": "14:00",
+      "arrivalTime": "15:15",
+      "classes": {
+        "economy": {
+          "price": 3400,
+          "availableSeats": 120
+        },
+        "business": {
+          "price": 9300,
+          "availableSeats": 13
+        }
+      }
+    },
+    {
+      "id": "G8504",
+      "airline": "G8",
+      "origin": "MAA",
+      "destination": "HYD",
+      "departureTime": "16:30",
+      "arrivalTime": "17:45",
+      "classes": {
+        "economy": {
+          "price": 3450,
+          "availableSeats": 118
+        },
+        "business": {
+          "price": 9400,
+          "availableSeats": 14
+        }
+      }
+    },
+    {
+      "id": "G8505",
+      "airline": "G8",
+      "origin": "AMD",
+      "destination": "BOM",
+      "departureTime": "08:30",
+      "arrivalTime": "09:45",
+      "classes": {
+        "economy": {
+          "price": 3200,
+          "availableSeats": 100
+        },
+        "business": {
+          "price": 9100,
+          "availableSeats": 12
+        }
+      }
+    },
+    {
+      "id": "G8506",
+      "airline": "G8",
+      "origin": "BOM",
+      "destination": "AMD",
+      "departureTime": "12:00",
+      "arrivalTime": "13:15",
+      "classes": {
+        "economy": {
+          "price": 3250,
+          "availableSeats": 98
+        },
+        "business": {
+          "price": 9200,
+          "availableSeats": 11
+        }
+      }
+    },
+    {
+      "id": "G8507",
+      "airline": "G8",
+      "origin": "CCU",
+      "destination": "PNQ",
+      "departureTime": "17:00",
+      "arrivalTime": "19:30",
+      "classes": {
+        "economy": {
+          "price": 4900,
+          "availableSeats": 95
+        },
+        "business": {
+          "price": 12100,
+          "availableSeats": 14
+        }
+      }
+    },
+    {
+      "id": "G8508",
+      "airline": "G8",
+      "origin": "PNQ",
+      "destination": "CCU",
+      "departureTime": "20:30",
+      "arrivalTime": "23:00",
+      "classes": {
+        "economy": {
+          "price": 4950,
+          "availableSeats": 93
+        },
+        "business": {
+          "price": 12200,
+          "availableSeats": 15
+        }
+      }
+    },
+    {
+      "id": "QP601",
+      "airline": "QP",
+      "origin": "DEL",
+      "destination": "BLR",
+      "departureTime": "06:00",
+      "arrivalTime": "08:30",
+      "classes": {
+        "economy": {
+          "price": 5100,
+          "availableSeats": 105
+        },
+        "business": {
+          "price": 12700,
+          "availableSeats": 18
+        }
+      }
+    },
+    {
+      "id": "QP602",
+      "airline": "QP",
+      "origin": "BLR",
+      "destination": "DEL",
+      "departureTime": "09:30",
+      "arrivalTime": "12:00",
+      "classes": {
+        "economy": {
+          "price": 5150,
+          "availableSeats": 103
+        },
+        "business": {
+          "price": 12800,
+          "availableSeats": 19
+        }
+      }
+    },
+    {
+      "id": "QP603",
+      "airline": "QP",
+      "origin": "HYD",
+      "destination": "GOI",
+      "departureTime": "13:00",
+      "arrivalTime": "14:30",
+      "classes": {
+        "economy": {
+          "price": 3000,
+          "availableSeats": 100
+        },
+        "business": {
+          "price": 9100,
+          "availableSeats": 11
+        }
+      }
+    },
+    {
+      "id": "QP604",
+      "airline": "QP",
+      "origin": "GOI",
+      "destination": "HYD",
+      "departureTime": "16:00",
+      "arrivalTime": "17:30",
+      "classes": {
+        "economy": {
+          "price": 3050,
+          "availableSeats": 98
+        },
+        "business": {
+          "price": 9200,
+          "availableSeats": 12
+        }
+      }
+    },
+    {
+      "id": "QP605",
+      "airline": "QP",
+      "origin": "BOM",
+      "destination": "MAA",
+      "departureTime": "07:00",
+      "arrivalTime": "09:15",
+      "classes": {
+        "economy": {
+          "price": 4200,
+          "availableSeats": 115
+        },
+        "business": {
+          "price": 10800,
+          "availableSeats": 14
+        }
+      }
+    },
+    {
+      "id": "QP606",
+      "airline": "QP",
+      "origin": "MAA",
+      "destination": "BOM",
+      "departureTime": "11:00",
+      "arrivalTime": "13:15",
+      "classes": {
+        "economy": {
+          "price": 4250,
+          "availableSeats": 113
+        },
+        "business": {
+          "price": 10900,
+          "availableSeats": 15
+        }
+      }
+    },
+    {
+      "id": "QP607",
+      "airline": "QP",
+      "origin": "COK",
+      "destination": "BLR",
+      "departureTime": "18:00",
+      "arrivalTime": "19:15",
+      "classes": {
+        "economy": {
+          "price": 3500,
+          "availableSeats": 100
+        },
+        "business": {
+          "price": 9600,
+          "availableSeats": 12
+        }
+      }
+    },
+    {
+      "id": "QP608",
+      "airline": "QP",
+      "origin": "BLR",
+      "destination": "COK",
+      "departureTime": "20:30",
+      "arrivalTime": "21:45",
+      "classes": {
+        "economy": {
+          "price": 3550,
+          "availableSeats": 98
+        },
+        "business": {
+          "price": 9700,
+          "availableSeats": 11
+        }
+      }
+    }
+  ],
+  "pricing": {
+    "taxes": {
+      "gst": 0.05,
+      "airportTax": 200
+    },
+    "discounts": {
+      "student": 0.10,
+      "seniorCitizen": 0.15
+    }
+  }
+}
